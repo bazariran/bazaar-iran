@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازار ایران | خرید و فروش</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f4f6f8;color:#202b36}
+header{background:#087c54;color:white;padding:22px 16px}
+header h1{margin:0;font-size:26px}
+header p{margin-bottom:0}
+main{max-width:850px;margin:auto;padding:16px}
+.search{display:flex;gap:8px;margin:12px 0}
+input,select,button{font:inherit;padding:13px;border:1px solid #ddd;border-radius:9px}
+.search input{flex:1;min-width:0}
+button{background:#087c54;color:white;border:0;cursor:pointer}
+h2{font-size:19px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat,.ad,.panel{background:white;border-radius:12px;padding:15px;border:1px solid #e5e8eb}
+.cat{text-align:center;cursor:pointer}
+.cat b{display:block;font-size:24px;margin-bottom:8px}
+.panel{margin-top:18px}
+.panel input,.panel select{width:100%;margin:6px 0}
+.ad{margin-top:12px}
+.small{color:#697582;font-size:13px}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>🇮🇷 بازار ایران</h1>
+<p>بازار بزرگ خرید و فروش ایرانیان</p>
+</header>
+<main>
+<h2>جستجوی آگهی</h2>
+<div class="search">
+<input id="search" placeholder="نام محصول یا کالا...">
+<button onclick="showAds()">جستجو</button>
+</div>
+
+<h2>دسته‌بندی آگهی‌ها</h2>
+<div class="categories">
+<div class="cat" onclick="choose('خودرو')"><b>🚗</b>خودرو</div>
+<div class="cat" onclick="choose('املاک')"><b>🏠</b>املاک</div>
+<div class="cat" onclick="choose('موبایل')"><b>📱</b>موبایل</div>
+<div class="cat" onclick="choose('لوازم خانه')"><b>🛋️</b>لوازم خانه</div>
+<div class="cat" onclick="choose('کشاورزی')"><b>🌴</b>کشاورزی</div>
+<div class="cat" onclick="choose('صنعتی')"><b>🏗️</b>صنعتی</div>
+<div class="cat" onclick="choose('ابزار')"><b>🔧</b>ابزار</div>
+<div class="cat" onclick="choose('پوشاک')"><b>👕</b>پوشاک</div>
+<div class="cat" onclick="choose('سایر')"><b>📦</b>سایر</div>
+</div>
+
+<div class="panel">
+<h2>ثبت آگهی جدید</h2>
+<input id="title" placeholder="عنوان آگهی">
+<select id="category">
+<option value="">انتخاب دسته‌بندی</option>
+<option>خودرو</option><option>املاک</option>
+<option>موبایل</option><option>لوازم خانه</option>
+<option>کشاورزی</option><option>صنعتی</option>
+<option>ابزار</option><option>پوشاک</option><option>سایر</option>
+</select>
+<input id="price" placeholder="قیمت به تومان">
+<input id="city" placeholder="شهر">
+<input id="phone" placeholder="شماره تماس">
+<select id="visibility">
+<option value="show">نمایش شماره تماس</option>
+<option value="hide">شماره مخفی باشد</option>
+</select>
+<button onclick="addAd()">ثبت آگهی</button>
+<p class="small">برای انتشار عمومی آگهی، اتصال به سامانه ثبت‌نام و سرور لازم است.</p>
+</div>
+
+<h2>آخرین آگهی‌ها</h2>
+<div id="ads"></div>
+</main>
+<footer>بازار ایران | خرید و فروش آسان در سراسر کشور</footer>
+
+<script>
+let items=[];
+function choose(cat){
+document.getElementById('category').value=cat;
+document.querySelector('.panel').scrollIntoView({behavior:'smooth'});
+}
+function addAd(){
+let title=document.getElementById('title').value.trim();
+let category=document.getElementById('category').value;
+let price=document.getElementById('price').value.trim();
+let city=document.getElementById('city').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let visibility=document.getElementById('visibility').value;
+if(!title||!category||!city||!phone){
+alert('لطفاً عنوان، دسته‌بندی، شهر و شماره تماس را وارد کنید');
+return;
+}
+items.unshift({title,category,price,city,phone,visibility});
+showAds();
+alert('آگهی در این مرورگر ثبت شد');
+}
+function showAds(){
+let q=document.getElementById('search').value.trim();
+let filtered=items.filter(a=>
+(a.title+' '+a.category+' '+a.city).includes(q));
+document.getElementById('ads').innerHTML=filtered.map(a=>
+'<div class="ad"><b>'+a.title+'</b><p>'+a.category+' | '+a.city+'</p><p>'+a.price+'</p><p>'+(a.visibility==='show'?a.phone:'شماره تماس مخفی است')+'</p></div>'
+).join('')||'<p class="small">آگهی‌ای پیدا نشد.</p>';
+}
+</script>
+</body>
+</html>
