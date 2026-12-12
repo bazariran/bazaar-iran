@@ -152,8 +152,8 @@ render();
 alert("آگهی در این مرورگر ثبت شد.");
 };
 if(file){
-if(file.size>700000){
-alert("حجم عکس باید کمتر از ۷۰۰ کیلوبایت باشد.");
+if(file.size>5242880){
+alert("حجم عکس باید کمتر از 5 مگابایت باشد.");
 return;
 }
 const reader=new FileReader();
