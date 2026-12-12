@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b26">
+  <title>بازارینو | بازار بزرگ ایران، همیشه در دسترس تو</title>
+  <meta name="description" content="بازارینو؛ بازار آنلاین خرید و فروش کالا، خودرو، ملک و خدمات در سراسر ایران.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--ink:#172b27;--muted:#71817c;--green:#087f5b;--green2:#10a879;--mint:#e8f7f0;--gold:#f2b84b;--bg:#f5f7f6;--line:#e6ece9;--white:#fff;--shadow:0 12px 35px #18382c0d}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .topline{height:5px;background:linear-gradient(90deg,#f2b84b,#10a879,#087f5b)}
+    header{background:radial-gradient(circle at 15% 20%,#235f4c 0,transparent 35%),linear-gradient(135deg,#102b26,#174b3c);color:white;padding:18px max(18px,calc((100% - 1160px)/2)) 34px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1160px;margin:auto}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:25px;letter-spacing:-1px}
+    .brandmark{display:grid;place-items:center;width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#ffd16d,#f2a928);color:#16392f;font-size:24px;box-shadow:0 7px 20px #0002}
+    .nav-actions{display:flex;gap:9px;align-items:center}
+    .btn{border:0;border-radius:13px;padding:11px 17px;font-weight:700;transition:.2s}
+    .btn:hover{transform:translateY(-1px)}.btn-light{background:#ffffff18;color:white;border:1px solid #ffffff35}.btn-gold{background:var(--gold);color:#24362e}.btn-green{background:var(--green);color:white}.btn-soft{background:var(--mint);color:var(--green)}
+    .hero{max-width:1160px;margin:32px auto 0;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
+    .hero h1{font-size:clamp(27px,4vw,43px);line-height:1.5;margin:0 0 7px;font-weight:900}.hero p{color:#d1e5dc;margin:0 0 20px}
+    .hero-badge{display:inline-flex;gap:7px;align-items:center;background:#ffffff16;border:1px solid #ffffff2a;border-radius:30px;padding:7px 12px;font-size:12px;color:#e8f7f0;margin-bottom:12px}
+    .hero-art{justify-self:end;width:min(100%,310px);aspect-ratio:1.35;position:relative;border-radius:28px;background:linear-gradient(145deg,#ffffff22,#ffffff08);border:1px solid #ffffff26;display:grid;place-items:center;font-size:90px}
+    .hero-art:after{content:"خرید آسان • فروش سریع";position:absolute;bottom:15px;background:#ffffff20;border:1px solid #ffffff30;border-radius:20px;padding:7px 15px;font-size:12px}
+    main{max-width:1160px;margin:-16px auto 0;padding:0 18px 40px;position:relative}
+    .searchbar{background:white;border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;gap:10px;box-shadow:var(--shadow)}
+    .searchbar input{border:0;outline:0;flex:1;min-width:0;padding:8px 10px;background:transparent}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 13px}.toolbar h2{margin:0;font-size:20px}.count{color:var(--muted);font-size:13px}
+    .categories{display:flex;gap:8px;overflow:auto;padding:3px 1px 14px;scrollbar-width:thin}
+    .chip{white-space:nowrap;border:1px solid var(--line);background:white;color:#53645e;padding:9px 15px;border-radius:30px;font-size:13px}
+    .chip.active{background:#123d32;color:white;border-color:#123d32}
+    .panel{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin:18px 0}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h2{font-size:18px;margin:0}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#455750}
+    .field input,.field select,.field textarea,.auth-input{width:100%;border:1px solid #dfe8e3;border-radius:12px;padding:12px 13px;outline:none;background:#fbfdfc;color:var(--ink)}
+    .field input:focus,.field select:focus,.field textarea:focus,.auth-input:focus{border-color:#52b894;box-shadow:0 0 0 3px #10a87918}
+    .field textarea{min-height:95px;resize:vertical}.hint{font-size:11px;color:var(--muted)}
+    .form-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+    .listing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .ad-card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 22px #19382c09;transition:.2s;min-width:0}
+    .ad-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .ad-photo{height:190px;background:linear-gradient(135deg,#e7f4ed,#f8f1df);display:grid;place-items:center;overflow:hidden;color:#82a99a;font-size:46px}
+    .ad-photo img{width:100%;height:100%;object-fit:cover}
+    .ad-body{padding:14px}.ad-title{font-size:15px;font-weight:800;margin:0 0 7px;line-height:1.8}
+    .price{font-size:17px;font-weight:900;color:var(--green);margin:6px 0}
+    .meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+    .desc{font-size:13px;color:#566760;line-height:1.9;min-height:42px;overflow-wrap:anywhere}
+    .card-actions{display:flex;gap:7px;margin-top:12px}.card-actions a,.card-actions button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:9px 6px;font-size:12px;font-weight:700}
+    .call{background:var(--mint);color:var(--green)}.edit{background:#edf2ff;color:#4259a7}.delete{background:#fff0ee;color:#c34d42}
+    .empty{background:white;border:1px dashed #cbd9d1;border-radius:18px;padding:35px 15px;text-align:center;color:var(--muted);grid-column:1/-1}
+    .empty strong{display:block;color:var(--ink);font-size:17px;margin:8px}
+    footer{text-align:center;color:#83918b;padding:25px 15px;font-size:12px}
+    .modal-back{position:fixed;inset:0;background:#10251f99;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+    .modal-back.show{display:flex}.modal{background:white;border-radius:20px;padding:22px;width:min(100%,420px);box-shadow:0 25px 80px #0003}
+    .modal h2{margin:0 0 7px}.modal p{font-size:13px;color:var(--muted);margin:0 0 15px}.modal .auth-input{margin:6px 0 10px}
+    .modal-actions{display:flex;gap:8px;margin-top:10px}.modal-actions>*{flex:1}
+    .toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#173d31;color:white;padding:12px 18px;border-radius:12px;z-index:20;transition:.25s;box-shadow:var(--shadow);max-width:90%;text-align:center;font-size:13px}
+    .toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+    @media(max-width:850px){.listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+    @media(max-width:560px){header{padding:15px 15px 30px}.brand{font-size:21px}.brandmark{width:38px;height:38px}.nav-actions .btn{padding:9px 11px;font-size:12px}.hero{margin-top:24px}.hero h1{font-size:27px}main{padding:0 12px 30px}.listing-grid{grid-template-columns:1fr 1fr;gap:9px}.ad-photo{height:135px}.ad-body{padding:10px}.ad-title{font-size:13px}.price{font-size:14px}.desc{font-size:11px}.card-actions{flex-wrap:wrap}.card-actions a,.card-actions button{font-size:11px}.panel{padding:14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.searchbar .btn{padding:10px 12px;font-size:12px}}
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="nav">
+    <div class="brand"><span class="brandmark">ب</span><span>بازارینو</span></div>
+    <div class="nav-actions">
+      <button class="btn btn-light" id="accountBtn">ورود / ثبت‌نام</button>
+      <button class="btn btn-gold" id="goForm">＋ ثبت آگهی</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div>
+      <div class="hero-badge">✦ بازار آنلاین سراسر ایران</div>
+      <h1>بازار بزرگ ایران،<br>همیشه در دسترس تو!</h1>
+      <p>خرید و فروش آسان؛ از کالای کوچک تا فرصت‌های بزرگ.</p>
+      <button class="btn btn-gold" id="heroAdd">همین حالا آگهی ثبت کن</button>
+    </div>
+    <div class="hero-art" aria-hidden="true">🛍️</div>
+  </div>
+</header>
+
+<main>
+  <div class="searchbar">
+    <input id="search" type="search" placeholder="🔎 دنبال چه چیزی می‌گردی؟">
+    <button class="btn btn-green" id="searchBtn">جست‌وجو</button>
+  </div>
+
+  <section class="panel" id="formPanel">
+    <div class="panel-head">
+      <h2 id="formHeading">＋ ثبت آگهی جدید</h2>
+      <span class="hint">آگهی خودت را مدیریت کن</span>
+    </div>
+    <form id="adForm">
+      <div class="form-grid">
+        <div class="field"><label for="title">عنوان آگهی *</label><input id="title" maxlength="90" required placeholder="مثلاً پژو پارس تمیز"></div>
+        <div class="field"><label for="category">دسته‌بندی *</label><select id="category" required><option value="">انتخاب دسته</option><option>خودرو</option><option>املاک</option><option>موبایل و دیجیتال</option><option>لوازم خانه</option><option>کشاورزی</option><option>صنعتی و ابزار</option><option>استخدام و خدمات</option><option>پوشاک</option><option>سایر</option></select></div>
+        <div class="field"><label for="price">قیمت به تومان *</label><input id="price" type="number" min="0" required placeholder="مثلاً 250000000"></div>
+        <div class="field"><label for="city">شهر *</label><input id="city" maxlength="60" required placeholder="مثلاً رودان"></div>
+        <div class="field"><label for="phone">شماره تماس *</label><input id="phone" type="tel" inputmode="tel" maxlength="20" required placeholder="09xxxxxxxxx"></div>
+        <div class="field"><label for="photo">تصویر آگهی</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">حداکثر ۵ مگابایت؛ عکس واضح انتخاب کن.</span></div>
+        <div class="field full"><label for="description">توضیحات</label><textarea id="description" maxlength="1500" placeholder="جزئیات محصول یا خدمات را بنویس..."></textarea></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-green" id="submitAd" type="submit">انتشار آگهی</button>
+        <button class="btn btn-soft hidden" id="cancelEdit" type="button">لغو ویرایش</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="toolbar"><h2>تازه‌ترین آگهی‌ها</h2><span class="count" id="adCount">در حال دریافت آگهی‌ها…</span></div>
+  <div class="categories" id="categories">
+    <button class="chip active" data-cat="همه">همه آگهی‌ها</button>
+    <button class="chip" data-cat="خودرو">🚗 خودرو</button>
+    <button class="chip" data-cat="املاک">🏠 املاک</button>
+    <button class="chip" data-cat="موبایل و دیجیتال">📱 موبایل</button>
+    <button class="chip" data-cat="لوازم خانه">🛋️ لوازم خانه</button>
+    <button class="chip" data-cat="کشاورزی">🌾 کشاورزی</button>
+    <button class="chip" data-cat="صنعتی و ابزار">🧰 صنعتی</button>
+    <button class="chip" data-cat="استخدام و خدمات">🛠️ خدمات</button>
+    <button class="chip" data-cat="پوشاک">👕 پوشاک</button>
+    <button class="chip" data-cat="سایر">📦 سایر</button>
+  </div>
+  <section class="listing-grid" id="listings"><div class="empty">در حال بارگذاری آگهی‌ها…</div></section>
+</main>
+
+<footer>بازارینو © <span id="year"></span> — بازار بزرگ ایران، همیشه در دسترس تو</footer>
+
+<div class="modal-back" id="authModal">
+  <div class="modal">
+    <h2>حساب کاربری بازارینو</h2>
+    <p>برای ثبت آگهی و مدیریت آگهی‌های خودت وارد حساب شو.</p>
+    <input class="auth-input" id="authEmail" type="email" placeholder="ایمیل">
+    <input class="auth-input" id="authPassword" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)">
+    <div class="modal-actions">
+      <button class="btn btn-green" id="loginBtn">ورود</button>
+      <button class="btn btn-soft" id="signupBtn">ثبت‌نام</button>
+    </div>
+    <button class="btn" id="closeAuth" style="width:100%;margin-top:8px;background:#f1f4f2">بستن</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // ۱) این دو مقدار را از Project Settings > API در Supabase بردار و جایگزین کن.
+  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+  const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+
+  const $ = id => document.getElementById(id);
+  const toast = message => {
+    const el = $("toast"); el.textContent = message; el.classList.add("show");
+    clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(()=>el.classList.remove("show"),3200);
+  };
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money = value => Number(value || 0).toLocaleString("fa-IR") + " تومان";
+  $("year").textContent = new Date().getFullYear();
+
+  let client = null, currentUser = null, ads = [], selectedCategory = "همه", editingId = null, editingImageUrl = null;
+  const configured = !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+
+  function setAccountButton(){
+    $("accountBtn").textContent = currentUser ? "خروج از حساب" : "ورود / ثبت‌نام";
+  }
+  function showAuth(){ $("authModal").classList.add("show"); }
+  function hideAuth(){ $("authModal").classList.remove("show"); }
+  function resetForm(){
+    $("adForm").reset(); editingId=null; editingImageUrl=null;
+    $("formHeading").textContent="＋ ثبت آگهی جدید";
+    $("submitAd").textContent="انتشار آگهی"; $("cancelEdit").classList.add("hidden");
+  }
+  function startEdit(ad){
+    if(!currentUser || ad.user_id !== currentUser.id){toast("فقط صاحب آگهی می‌تواند آن را ویرایش کند.");return;}
+    editingId=ad.id; editingImageUrl=ad.image_url || null;
+    $("title").value=ad.title; $("category").value=ad.category; $("price").value=ad.price;
+    $("city").value=ad.city; $("phone").value=ad.phone; $("description").value=ad.description || "";
+    $("formHeading").textContent="✎ ویرایش آگهی"; $("submitAd").textContent="ذخیره تغییرات";
+    $("cancelEdit").classList.remove("hidden"); $("formPanel").scrollIntoView({behavior:"smooth"});
+  }
+  function render(){
+    const q=$("search").value.trim().toLocaleLowerCase("fa");
+    const filtered=ads.filter(a=>(selectedCategory==="همه"||a.category===selectedCategory) &&
+      [a.title,a.city,a.description,a.category].join(" ").toLocaleLowerCase("fa").includes(q));
+    $("adCount").textContent=filtered.length.toLocaleString("fa-IR")+" آگهی";
+    $("listings").innerHTML=filtered.length ? filtered.map(a=>{
+      const mine=currentUser && a.user_id===currentUser.id;
+      const photo=a.image_url ? `<img src="${escapeHTML(a.image_url)}" alt="${escapeHTML(a.title)}" loading="lazy">` : "🛍️";
+      return `<article class="ad-card"><div class="ad-photo">${photo}</div><div class="ad-body">
+        <h3 class="ad-title">${escapeHTML(a.title)}</h3><div class="price">${money(a.price)}</div>
+        <div class="meta"><span>📍 ${escapeHTML(a.city)}</span><span>▣ ${escapeHTML(a.category)}</span></div>
+        <p class="desc">${escapeHTML(a.description || "توضیحی ثبت نشده است.")}</p>
+        <div class="card-actions"><a class="call" href="tel:${encodeURIComponent(a.phone)}">تماس با فروشنده</a>
+        ${mine?`<button class="edit" data-edit="${a.id}">ویرایش</button><button class="delete" data-delete="${a.id}">حذف</button>`:""}
+        </div></div></article>`;
+    }).join("") : `<div class="empty">🔎<strong>آگهی‌ای پیدا نشد</strong>اولین نفری باش که در این دسته آگهی ثبت می‌کند.</div>`;
+  }
+  async function loadAds(){
+    if(!client){ $("adCount").textContent="اتصال پایگاه داده تنظیم نشده"; $("listings").innerHTML='<div class="empty">برای فعال شدن بازارینو، ابتدا اتصال Supabase را تنظیم کن.</div>';return; }
+    const {data,error}=await client.from("ads").select("*").order("created_at",{ascending:false}).limit(200);
+    if(error){console.error(error);toast("دریافت آگهی‌ها ناموفق بود؛ تنظیمات پایگاه داده را بررسی کن.");return;}
+    ads=data||[];render();
+  }
+  async function uploadPhoto(file){
+    if(!file) return editingImageUrl;
+    if(file.size>5*1024*1024) throw new Error("حجم عکس باید کمتر از ۵ مگابایت باشد.");
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("فرمت عکس باید JPG، PNG یا WEBP باشد.");
+    const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+    const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
+    const {error}=await client.storage.from("ad-images").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+    if(error) throw error;
+    const {data}=client.storage.from("ad-images").getPublicUrl(path);
+    return data.publicUrl;
+  }
+  async function removeOldPhoto(url){
+    if(!url) return;
+    try{
+      const marker="/storage/v1/object/public/ad-images/";
+      const index=url.indexOf(marker);
+      if(index>=0){const path=decodeURIComponent(url.slice(index+marker.length));await client.storage.from("ad-images").remove([path]);}
+    }catch(e){console.warn("Could not remove old image",e);}
+  }
+
+  $("adForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!configured || !client){toast("اتصال پایگاه داده هنوز تنظیم نشده است.");return;}
+    if(!currentUser){toast("برای ثبت آگهی ابتدا وارد حساب شو.");showAuth();return;}
+    const button=$("submitAd");button.disabled=true;button.textContent="در حال ذخیره…";
+    try{
+      const file=$("photo").files[0];
+      const image_url=await uploadPhoto(file);
+      const payload={title:$("title").value.trim(),category:$("category").value,price:Number($("price").value),
+        city:$("city").value.trim(),phone:$("phone").value.trim(),description:$("description").value.trim(),image_url};
+      if(editingId){
+        const {error}=await client.from("ads").update(payload).eq("id",editingId).eq("user_id",currentUser.id);
+        if(error) throw error;
+        if(file && editingImageUrl) await removeOldPhoto(editingImageUrl);
+        toast("تغییرات آگهی ذخیره شد.");
+      }else{
+        const {error}=await client.from("ads").insert({...payload,user_id:currentUser.id});
+        if(error) throw error;
+        toast("آگهی با موفقیت منتشر شد.");
+      }
+      resetForm();await loadAds();
+    }catch(err){console.error(err);toast(err.message||"ذخیره آگهی انجام نشد.");}
+    finally{button.disabled=false;button.textContent=editingId?"ذخیره تغییرات":"انتشار آگهی";}
+  });
+
+  $("listings").addEventListener("click",async e=>{
+    const editButton=e.target.closest("[data-edit]");
+    const deleteButton=e.target.closest("[data-delete]");
+    if(editButton){const ad=ads.find(x=>x.id===editButton.dataset.edit);if(ad)startEdit(ad);}
+    if(deleteButton){
+      const ad=ads.find(x=>x.id===deleteButton.dataset.delete);if(!ad)return;
+      if(!currentUser || ad.user_id!==currentUser.id){toast("اجازه حذف این آگهی را نداری.");return;}
+      if(!confirm("آگهی حذف شود؟ این کار قابل بازگشت نیست."))return;
+      const {error}=await client.from("ads").delete().eq("id",ad.id).eq("user_id",currentUser.id);
+      if(error){toast(error.message);return;}
+      if(ad.image_url)await removeOldPhoto(ad.image_url);
+      toast("آگهی حذف شد.");await loadAds();
+    }
+  });
+
+  $("categories").addEventListener("click",e=>{
+    const b=e.target.closest("[data-cat]");if(!b)return;
+    selectedCategory=b.dataset.cat;
+    document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render();
+  });
+  $("search").addEventListener("input",render);$("searchBtn").addEventListener("click",render);
+  $("goForm").addEventListener("click",()=>{$("formPanel").scrollIntoView({behavior:"smooth"});if(!currentUser)showAuth();});
+  $("heroAdd").addEventListener("click",()=>$("goForm").click());
+  $("cancelEdit").addEventListener("click",resetForm);
+  $("accountBtn").addEventListener("click",async()=>{
+    if(currentUser){if(confirm("از حساب کاربری خارج شوی؟")){await client.auth.signOut();}}
+    else showAuth();
+  });
+  $("closeAuth").addEventListener("click",hideAuth);
+  $("authModal").addEventListener("click",e=>{if(e.target===$("authModal"))hideAuth();});
+  $("signupBtn").addEventListener("click",async()=>{
+    if(!client){toast("اتصال Supabase تنظیم نشده است.");return;}
+    const email=$("authEmail").value.trim(),password=$("authPassword").value;
+    if(!email||password.length<6){toast("ایمیل معتبر و رمز حداقل ۶ کاراکتری وارد کن.");return;}
+    const {data,error}=await client.auth.signUp({email,password});
+    if(error){toast(error.message);return;}
+    if(data.session){toast("ثبت‌نام انجام شد.");hideAuth();}
+    else toast("ثبت‌نام انجام شد؛ ایمیلت را برای تأیید بررسی کن.");
+  });
+  $("loginBtn").addEventListener("click",async()=>{
+    if(!client){toast("اتصال Supabase تنظیم نشده است.");return;}
+    const email=$("authEmail").value.trim(),password=$("authPassword").value;
+    const {error}=await client.auth.signInWithPassword({email,password});
+    if(error){toast(error.message);return;}
+    hideAuth();toast("با موفقیت وارد شدی.");
+  });
+
+  async function init(){
+    if(!configured){setAccountButton();$("adCount").textContent="در انتظار تنظیم اتصال";$("listings").innerHTML='<div class="empty">نسخه ظاهری آماده است. برای انتشار واقعی آگهی‌ها، کلیدهای Supabase را در کد قرار بده و فایل SQL همراه را اجرا کن.</div>';return;}
+    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const {data}=await client.auth.getSession();currentUser=data.session?.user||null;setAccountButton();
+    client.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;setAccountButton();render();});
+    await loadAds();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
