@@ -122,7 +122,7 @@ async function loadAds(){
 async function uploadNewPhotos(files){
  const urls=[];
  for(const file of files){
-  if(file.size>5*1024*1024)throw new Error('حجم هر عکس باید کمتر از ۵ مگابایت باشد.');
+  if(file.size>10*1024*1024)throw new Error('حجم هر عکس باید کمتر از 10 مگابایت باشد.');
   if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('فرمت عکس باید JPG، PNG یا WEBP باشد.');
   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
   const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
