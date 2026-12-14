@@ -8,144 +8,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--ink:#172b27;--muted:#71817c;--green:#087f5b;--mint:#e8f7f0;--gold:#f2b84b;--bg:#f5f7f6;--line:#e6ece9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.topline{height:5px;background:linear-gradient(90deg,#f2b84b,#10a879,#087f5b)}header{background:linear-gradient(135deg,#102b26,#174b3c);color:white;padding:18px max(16px,calc((100% - 1160px)/2)) 34px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1160px;margin:auto}.brand{font-size:25px;font-weight:900}.nav-actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700}.light{background:#ffffff20;color:white;border:1px solid #ffffff44}.gold{background:var(--gold);color:#24362e}.green{background:var(--green);color:white}.soft{background:var(--mint);color:var(--green)}button:disabled{opacity:.6}
-.hero{max-width:1160px;margin:32px auto 0}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.5;margin:0}.hero p{color:#d1e5dc}
-main{max-width:1160px;margin:-16px auto 0;padding:0 16px 40px;position:relative}.search{display:flex;gap:8px;background:white;padding:10px;border:1px solid var(--line);border-radius:16px}.search input{flex:1;min-width:0;border:0;outline:0;padding:8px}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}.panel h2{margin:0 0 14px;font-size:19px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea,.authinput{width:100%;padding:12px;border:1px solid #dfe8e3;border-radius:11px;background:#fbfdfc}.field textarea{min-height:90px}.hint{font-size:11px;color:var(--muted)}
-.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.toolbar{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.toolbar h2{font-size:20px;margin:0}.count{font-size:13px;color:var(--muted)}
-.cats{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:25px;padding:8px 14px}.chip.active{background:#123d32;color:white}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.photo{height:185px;background:#e8f7f0;display:grid;place-items:center;font-size:42px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:13px}.body h3{font-size:15px;margin:0 0 6px}.price{color:var(--green);font-weight:900;margin:6px 0}.meta{font-size:12px;color:var(--muted)}.desc{font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;min-height:40px}.cardactions{display:flex;gap:6px;flex-wrap:wrap}.cardactions a,.cardactions button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:8px 5px;font-size:12px}.call{background:var(--mint);color:var(--green)}.edit{background:#edf2ff;color:#4259a7}.del{background:#fff0ee;color:#c34d42}
-.empty{grid-column:1/-1;background:white;border:1px dashed #cbd9d1;border-radius:16px;padding:32px;text-align:center;color:var(--muted)}footer{text-align:center;color:#83918b;padding:24px;font-size:12px}
-.modalback{display:none;position:fixed;inset:0;background:#10251f99;z-index:5;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:white;padding:22px;border-radius:18px;width:min(100%,420px)}.modal h2{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted)}.authinput{margin:6px 0 10px}.modalactions{display:flex;gap:8px}.modalactions>*{flex:1}
-.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#173d31;color:white;padding:12px 18px;border-radius:12px;z-index:9;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{padding:14px 12px 28px}.brand{font-size:20px}.nav-actions .btn{font-size:12px;padding:9px}.hero{margin-top:22px}.hero h1{font-size:28px}main{padding:0 10px 28px}.grid{grid-template-columns:1fr 1fr;gap:8px}.photo{height:130px}.body{padding:9px}.body h3{font-size:13px}.price{font-size:14px}.desc{font-size:11px}.panel{padding:13px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.search .btn{padding:9px;font-size:12px}}
+:root{--ink:#172b27;--muted:#71817c;--green:#087f5b;--mint:#e8f7f0;--gold:#f2b84b;--bg:#f5f7f6;--line:#e6ece9;--red:#c34d42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+.topline{height:5px;background:linear-gradient(90deg,#f2b84b,#10a879,#087f5b)}header{background:linear-gradient(135deg,#102b26,#174b3c);color:white;padding:16px max(16px,calc((100% - 1160px)/2)) 32px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1160px;margin:auto}.brand{font-size:25px;font-weight:900}.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700}.light{background:#ffffff20;color:white;border:1px solid #ffffff44}.gold{background:var(--gold);color:#24362e}.green{background:var(--green);color:white}.soft{background:var(--mint);color:var(--green)}.hero{max-width:1160px;margin:27px auto 0}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.5;margin:0}.hero p{color:#d1e5dc}.page-title{max-width:1160px;margin:24px auto 0}.page-title h1{margin:0;font-size:clamp(23px,3vw,34px)}.page-title p{color:#d1e5dc;margin:7px 0 0}
+main{max-width:1160px;margin:-14px auto 0;padding:0 16px 40px;position:relative}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}.panel h2{margin:0 0 14px;font-size:19px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea,.authinput{width:100%;padding:12px;border:1px solid #dfe8e3;border-radius:11px;background:#fbfdfc}.field textarea{min-height:90px}.hint{font-size:11px;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.search{display:flex;gap:8px;background:white;padding:10px;border:1px solid var(--line);border-radius:16px;margin-top:18px}.search input{flex:1;min-width:0;border:0;outline:0;padding:8px}.toolbar{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.toolbar h2{font-size:20px;margin:0}.count{font-size:13px;color:var(--muted)}.cats{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:25px;padding:8px 14px}.chip.active{background:#123d32;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.photo{height:185px;background:#e8f7f0;display:flex;gap:5px;overflow:auto;scroll-snap-type:x mandatory}.photo img{height:100%;min-width:100%;width:100%;object-fit:cover;scroll-snap-align:start}.no-photo{min-width:100%;display:grid;place-items:center;font-size:42px}.body{padding:13px}.body h3{font-size:15px;margin:0 0 6px}.price{color:var(--green);font-weight:900;margin:6px 0}.meta{font-size:12px;color:var(--muted)}.desc{font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;min-height:40px}.cardactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.cardactions a,.cardactions button{flex:1;text-align:center;text-decoration:none;border:0;border-radius:9px;padding:8px 5px;font-size:12px}.call{background:var(--mint);color:var(--green)}.edit{background:#edf2ff;color:#4259a7}.del{background:#fff0ee;color:#c34d42}.empty{grid-column:1/-1;background:white;border:1px dashed #cbd9d1;border-radius:16px;padding:32px;text-align:center;color:var(--muted)}footer{text-align:center;color:#83918b;padding:24px;font-size:12px}
+.preview-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.preview-item{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#edf4f0}.preview-item img{width:100%;height:100%;object-fit:cover}.preview-item button{position:absolute;top:4px;left:4px;border:0;border-radius:50%;width:25px;height:25px;background:#172b27dd;color:white;font-weight:900}.preview-item small{position:absolute;bottom:3px;right:4px;background:#172b27bb;color:white;padding:1px 5px;border-radius:5px;font-size:10px}.modalback{display:none;position:fixed;inset:0;background:#10251f99;z-index:5;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{background:white;padding:22px;border-radius:18px;width:min(100%,420px)}.modal h2{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted)}.authinput{margin:6px 0 10px}.modalactions{display:flex;gap:8px}.modalactions>*{flex:1}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#173d31;color:white;padding:12px 18px;border-radius:12px;z-index:9;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.backlink{display:inline-block;margin:15px 0;color:#d9eee5;text-decoration:none;font-weight:700}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{padding:14px 12px 27px}.brand{font-size:20px}.nav-actions .btn{font-size:12px;padding:9px}.hero{margin-top:22px}.hero h1{font-size:28px}main{padding:0 10px 28px}.grid{grid-template-columns:1fr 1fr;gap:8px}.photo{height:130px}.body{padding:9px}.body h3{font-size:13px}.price{font-size:14px}.desc{font-size:11px}.panel{padding:13px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.search .btn{padding:9px;font-size:12px}.preview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-<header><div class="nav"><div class="brand">🟨 بازارینو</div><div class="nav-actions"><button class="btn light" id="accountBtn">ورود / ثبت‌نام</button><button class="btn gold" id="goForm">＋ ثبت آگهی</button></div></div>
-<div class="hero"><h1>بازار بزرگ ایران،<br>همیشه در دسترس تو!</h1><p>خرید و فروش آسان؛ از کالای کوچک تا فرصت‌های بزرگ.</p><button class="btn gold" id="heroAdd">همین حالا آگهی ثبت کن</button></div></header>
+<header>
+ <div class="nav"><div class="brand">🟨 بازارینو</div><div class="nav-actions"><button class="btn light" id="accountBtn">ورود / ثبت‌نام</button><button class="btn gold" id="navListings">آگهی‌های منتشرشده</button><button class="btn gold" id="navAdd">＋ ثبت آگهی</button></div></div>
+ <section class="hero" id="homeHero"><h1>بازار بزرگ ایران،<br>همیشه در دسترس تو!</h1><p>خرید و فروش آسان؛ از کالای کوچک تا فرصت‌های بزرگ.</p><button class="btn gold" id="heroAdd">همین حالا آگهی ثبت کن</button></section>
+ <section class="page-title hidden" id="listHero"><a class="backlink" href="index.html">← بازگشت به صفحه اصلی</a><h1>آگهی‌های منتشرشده</h1><p>جدیدترین آگهی‌های بازارینو را ببین و با فروشنده تماس بگیر.</p></section>
+</header>
 <main>
-<div class="search"><input id="search" type="search" placeholder="🔎 دنبال چه چیزی می‌گردی؟"><button class="btn green" id="searchBtn">جست‌وجو</button></div>
-<section class="panel" id="formPanel"><h2 id="formHeading">＋ ثبت آگهی جدید</h2><form id="adForm"><div class="formgrid">
-<div class="field"><label for="title">عنوان آگهی *</label><input id="title" maxlength="90" required placeholder="مثلاً پژو پارس تمیز"></div>
-<div class="field"><label for="category">دسته‌بندی *</label><select id="category" required><option value="">انتخاب دسته</option><option>خودرو</option><option>املاک</option><option>موبایل و دیجیتال</option><option>لوازم خانه</option><option>کشاورزی</option><option>صنعتی و ابزار</option><option>استخدام و خدمات</option><option>پوشاک</option><option>سایر</option></select></div>
-<div class="field"><label for="price">قیمت به تومان *</label><input id="price" type="number" min="0" required placeholder="مثلاً 250000000"></div>
-<div class="field"><label for="city">شهر *</label><input id="city" maxlength="60" required placeholder="مثلاً رودان"></div>
-<div class="field"><label for="phone">شماره تماس *</label><input id="phone" type="tel" maxlength="20" required placeholder="09xxxxxxxxx"></div>
-<div class="field"><label for="photo">تصویر آگهی</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="hint">حداکثر ۵ مگابایت؛ JPG، PNG یا WEBP</span></div>
-<div class="field full"><label for="description">توضیحات</label><textarea id="description" maxlength="1500" placeholder="جزئیات محصول یا خدمات..."></textarea></div>
-</div><div class="actions"><button class="btn green" id="submitAd" type="submit">انتشار آگهی</button><button class="btn soft hidden" id="cancelEdit" type="button">لغو ویرایش</button></div></form></section>
-<div class="toolbar"><h2>تازه‌ترین آگهی‌ها</h2><span class="count" id="adCount">در حال دریافت…</span></div>
-<div class="cats" id="categories"><button class="chip active" data-cat="همه">همه آگهی‌ها</button><button class="chip" data-cat="خودرو">🚗 خودرو</button><button class="chip" data-cat="املاک">🏠 املاک</button><button class="chip" data-cat="موبایل و دیجیتال">📱 موبایل</button><button class="chip" data-cat="لوازم خانه">🛋️ خانه</button><button class="chip" data-cat="کشاورزی">🌾 کشاورزی</button><button class="chip" data-cat="صنعتی و ابزار">🧰 صنعتی</button><button class="chip" data-cat="استخدام و خدمات">🛠️ خدمات</button><button class="chip" data-cat="پوشاک">👕 پوشاک</button><button class="chip" data-cat="سایر">📦 سایر</button></div>
-<section class="grid" id="listings"><div class="empty">در حال بارگذاری آگهی‌ها…</div></section>
+<section id="formPanel" class="panel"><h2 id="formHeading">＋ ثبت آگهی جدید</h2><form id="adForm"><div class="formgrid">
+ <div class="field"><label for="title">عنوان آگهی *</label><input id="title" maxlength="90" required placeholder="مثلاً پژو پارس تمیز"></div>
+ <div class="field"><label for="category">دسته‌بندی *</label><select id="category" required><option value="">انتخاب دسته</option><option>خودرو</option><option>املاک</option><option>موبایل و دیجیتال</option><option>لوازم خانه</option><option>کشاورزی</option><option>صنعتی و ابزار</option><option>استخدام و خدمات</option><option>پوشاک</option><option>سایر</option></select></div>
+ <div class="field"><label for="price">قیمت به تومان *</label><input id="price" type="number" min="0" required placeholder="مثلاً 250000000"></div>
+ <div class="field"><label for="city">شهر *</label><input id="city" maxlength="60" required placeholder="مثلاً رودان"></div>
+ <div class="field"><label for="phone">شماره تماس *</label><input id="phone" type="tel" maxlength="20" required placeholder="09xxxxxxxxx"></div>
+ <div class="field"><label for="photo">تصاویر آگهی (حداکثر ۱۰ عکس)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="hint">حداکثر ۱۰ تصویر؛ هر تصویر حداکثر ۵ مگابایت؛ JPG، PNG یا WEBP</span><div id="imagePreview" class="preview-grid"></div></div>
+ <div class="field full"><label for="description">توضیحات</label><textarea id="description" maxlength="1500" placeholder="جزئیات محصول یا خدمات..."></textarea></div>
+ </div><div class="actions"><button class="btn green" id="submitAd" type="submit">انتشار آگهی</button><button class="btn soft hidden" id="cancelEdit" type="button">لغو ویرایش</button></div></form></section>
+<section id="listingPage" class="hidden"><div class="search"><input id="search" type="search" placeholder="🔎 دنبال چه چیزی می‌گردی؟"><button class="btn green" id="searchBtn">جست‌وجو</button></div><div class="toolbar"><h2>تازه‌ترین آگهی‌ها</h2><span class="count" id="adCount">در حال دریافت…</span></div>
+ <div class="cats" id="categories"><button class="chip active" data-cat="همه">همه آگهی‌ها</button><button class="chip" data-cat="خودرو">🚗 خودرو</button><button class="chip" data-cat="املاک">🏠 املاک</button><button class="chip" data-cat="موبایل و دیجیتال">📱 موبایل</button><button class="chip" data-cat="لوازم خانه">🛋️ خانه</button><button class="chip" data-cat="کشاورزی">🌾 کشاورزی</button><button class="chip" data-cat="صنعتی و ابزار">🧰 صنعتی</button><button class="chip" data-cat="استخدام و خدمات">🛠️ خدمات</button><button class="chip" data-cat="پوشاک">👕 پوشاک</button><button class="chip" data-cat="سایر">📦 سایر</button></div>
+ <section class="grid" id="listings"><div class="empty">در حال بارگذاری آگهی‌ها…</div></section></section>
 </main>
 <footer>بازارینو © <span id="year"></span> — بازار بزرگ ایران، همیشه در دسترس تو</footer>
 <div class="modalback" id="authModal"><div class="modal"><h2>حساب کاربری بازارینو</h2><p>برای ثبت آگهی و مدیریت آگهی‌های خودت وارد حساب شو.</p><input class="authinput" id="authEmail" type="email" placeholder="ایمیل" autocomplete="email"><input class="authinput" id="authPassword" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)" autocomplete="current-password"><div class="modalactions"><button class="btn green" id="loginBtn">ورود</button><button class="btn soft" id="signupBtn">ثبت‌نام</button></div><button class="btn" id="closeAuth" style="width:100%;margin-top:8px;background:#f1f4f2">بستن</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (() => {
-"use strict";
-const SUPABASE_URL = "https://ydwdxenzfrusixhbwkdy.supabase.co";
-const SUPABASE_KEY = "sb_publishable_fJ_9PIlG727BP7n1uHJdsw_yQeY9-Ot";
-const $ = id => document.getElementById(id);
-const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money = v => Number(v||0).toLocaleString("fa-IR")+" تومان";
-let db=null,user=null,ads=[],cat="همه",editId=null,oldImage=null,busy=false;
-function notify(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.bazaarinoToast);window.bazaarinoToast=setTimeout(()=>el.classList.remove("show"),3800)}
-function authModal(show){$("authModal").classList.toggle("show",show)}
-function setAccount(){ $("accountBtn").textContent=user?"خروج از حساب":"ورود / ثبت‌نام"; }
-function resetForm(){ $("adForm").reset();editId=null;oldImage=null;$("formHeading").textContent="＋ ثبت آگهی جدید";$("submitAd").textContent="انتشار آگهی";$("cancelEdit").classList.add("hidden");}
-function render(){
- const q=$("search").value.trim().toLocaleLowerCase("fa");
- const rows=ads.filter(a=>(cat==="همه"||a.category===cat)&&[a.title,a.city,a.description,a.category].join(" ").toLocaleLowerCase("fa").includes(q));
- $("adCount").textContent=rows.length.toLocaleString("fa-IR")+" آگهی";
- $("listings").innerHTML=rows.length?rows.map(a=>{
- const mine=!!user&&a.user_id===user.id,phone=String(a.phone||"").replace(/[^\d+]/g,"");
- const image=a.image_url?`<img src="${esc(a.image_url)}" alt="${esc(a.title)}" loading="lazy">`:"🛍️";
- return `<article class="card"><div class="photo">${image}</div><div class="body"><h3>${esc(a.title)}</h3><div class="price">${money(a.price)}</div><div class="meta">📍 ${esc(a.city)}　▣ ${esc(a.category)}</div><p class="desc">${esc(a.description||"توضیحی ثبت نشده است.")}</p><div class="cardactions"><a class="call" href="tel:${encodeURIComponent(phone)}">تماس با فروشنده</a>${mine?`<button class="edit" data-edit="${esc(a.id)}">ویرایش</button><button class="del" data-del="${esc(a.id)}">حذف</button>`:""}</div></div></article>`;
- }).join(""):`<div class="empty">🔎<br><b>آگهی‌ای پیدا نشد</b><br>در این دسته هنوز آگهی‌ای ثبت نشده است.</div>`;
-}
-async function loadAds(){
- const {data,error}=await db.from("ads").select("id,title,description,price,category,city,phone,image_url,created_at,user_id").order("created_at",{ascending:false}).limit(200);
- if(error){console.error(error);$("adCount").textContent="خطا در دریافت";$("listings").innerHTML=`<div class="empty">خطا در دریافت آگهی‌ها: ${esc(error.message)}</div>`;return}
- ads=data||[];render();
-}
-async function upload(file){
- if(!file)return oldImage;
- if(file.size>5*1024*1024)throw Error("حجم عکس باید کمتر از ۵ مگابایت باشد.");
- if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("فرمت عکس باید JPG، PNG یا WEBP باشد.");
- const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
- const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
- const {error}=await db.storage.from("ad-images").upload(path,file,{upsert:false,contentType:file.type,cacheControl:"3600"});
- if(error)throw error;
- return db.storage.from("ad-images").getPublicUrl(path).data.publicUrl;
-}
-async function removePhoto(url){
- if(!url||!user)return;
- const marker="/storage/v1/object/public/ad-images/",i=url.indexOf(marker);
- if(i<0)return;
- const path=decodeURIComponent(url.slice(i+marker.length));
- if(!path.startsWith(user.id+"/"))return;
- const {error}=await db.storage.from("ad-images").remove([path]);if(error)console.warn(error);
-}
-function editAd(a){
- if(!user||a.user_id!==user.id){notify("فقط صاحب آگهی اجازه ویرایش دارد.");return}
- editId=a.id;oldImage=a.image_url||null;
- ["title","category","price","city","phone","description"].forEach(k=>$(k).value=a[k]??"");
- $("formHeading").textContent="ویرایش آگهی";$("submitAd").textContent="ذخیره تغییرات";$("cancelEdit").classList.remove("hidden");
- $("formPanel").scrollIntoView({behavior:"smooth"});
-}
-async function auth(mode){
- const email=$("authEmail").value.trim(),password=$("authPassword").value;
- if(!email||password.length<6){notify("ایمیل و رمز عبور حداقل ۶ کاراکتری را وارد کن.");return}
- const btn=$(mode==="login"?"loginBtn":"signupBtn"),label=btn.textContent;btn.disabled=true;btn.textContent="لطفاً صبر کن…";
- try{
-  if(mode==="login"){const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;authModal(false);notify("با موفقیت وارد حساب شدی.")}
-  else{const {data,error}=await db.auth.signUp({email,password});if(error)throw error;if(data.session){authModal(false);notify("ثبت‌نام و ورود انجام شد.")}else notify("ثبت‌نام انجام شد؛ ایمیلت را برای تأیید حساب بررسی کن.")}
- }catch(e){notify(e.message||"عملیات انجام نشد.")}finally{btn.disabled=false;btn.textContent=label}
-}
-async function init(){
- if(!window.supabase){$("listings").innerHTML='<div class="empty">کتابخانه اتصال بارگذاری نشد؛ صفحه را تازه‌سازی کن.</div>';return}
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- const {data,error}=await db.auth.getSession();if(error)console.warn(error);user=data.session?.user||null;setAccount();await loadAds();
- db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;setAccount();render()});
-}
-$("year").textContent=new Date().getFullYear();
-$("adForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!user){authModal(true);notify("برای ثبت آگهی ابتدا وارد حساب شو.");return}if(busy)return;
- busy=true;const btn=$("submitAd");btn.disabled=true;btn.textContent="در حال ذخیره…";let uploaded=null;
- try{
-  const file=$("photo").files[0],image_url=await upload(file);if(file)uploaded=image_url;
-  const payload={title:$("title").value.trim(),category:$("category").value,price:Number($("price").value),city:$("city").value.trim(),phone:$("phone").value.trim(),description:$("description").value.trim(),image_url};
-  if(!payload.title||!payload.category||!payload.city||!payload.phone||!Number.isFinite(payload.price)||payload.price<0)throw Error("لطفاً فیلدهای ضروری را درست تکمیل کن.");
-  if(editId!==null){
-   const {data,error}=await db.from("ads").update(payload).eq("id",editId).eq("user_id",user.id).select("id");if(error)throw error;if(!data?.length)throw Error("آگهی ویرایش نشد؛ فقط صاحب آگهی اجازه ویرایش دارد.");
-   if(file&&oldImage)await removePhoto(oldImage);notify("تغییرات آگهی ذخیره شد.");
-  }else{const {error}=await db.from("ads").insert({...payload,user_id:user.id});if(error)throw error;notify("آگهی با موفقیت منتشر شد.")}
-  resetForm();await loadAds();
- }catch(err){console.error(err);if(uploaded)await removePhoto(uploaded);notify(err.message||"ذخیره آگهی انجام نشد.")}
- finally{busy=false;btn.disabled=false;btn.textContent=editId!==null?"ذخیره تغییرات":"انتشار آگهی"}
-});
-$("listings").addEventListener("click",async e=>{
- const eb=e.target.closest("[data-edit]"),dbtn=e.target.closest("[data-del]");
- if(eb){const a=ads.find(x=>String(x.id)===eb.dataset.edit);if(a)editAd(a);return}
- if(dbtn){const a=ads.find(x=>String(x.id)===dbtn.dataset.del);if(!a)return;if(!user||a.user_id!==user.id){notify("اجازه حذف این آگهی را نداری.");return}if(!confirm("آگهی حذف شود؟ این کار قابل بازگشت نیست."))return;
-  dbtn.disabled=true;const {data,error}=await db.from("ads").delete().eq("id",a.id).eq("user_id",user.id).select("id");if(error||!data?.length){notify(error?.message||"آگهی حذف نشد.");dbtn.disabled=false;return}if(a.image_url)await removePhoto(a.image_url);notify("آگهی حذف شد.");await loadAds();
- }
-});
-$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
-$("search").addEventListener("input",render);$("searchBtn").addEventListener("click",render);
-$("goForm").addEventListener("click",()=>{if(!user){authModal(true);notify("برای ثبت آگهی وارد حساب شو.");return}$("formPanel").scrollIntoView({behavior:"smooth"})});
-$("heroAdd").addEventListener("click",()=>$("goForm").click());
-$("accountBtn").addEventListener("click",async()=>{if(!user){authModal(true);return}if(!confirm("از حساب خارج شوی؟"))return;const {error}=await db.auth.signOut();if(error)notify(error.message);else notify("از حساب خارج شدی.")});
-$("loginBtn").addEventListener("click",()=>auth("login"));$("signupBtn").addEventListener("click",()=>auth("signup"));
-$("closeAuth").addEventListener("click",()=>authModal(false));$("authModal").addEventListener("click",e=>{if(e.target===$("authModal"))authModal(false)});
-$("cancelEdit").addEventListener("click",resetForm);$("authPassword").addEventListener("keydown",e=>{if(e.key==="Enter")auth("login")});
-init();
-})();
-</script>
-</body></html>
+'use strict';
+const SUPABASE_URL='https://ydwdxenzfrusixhbwkdy.supabase.co';
+const SUPABASE_KEY='sb_publishable_fJ_9PIlG727BP7n1uHJdsw_yQeY9-Ot';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>Number(v||0).toLocaleString('fa-IR')+' تومان';
+const isListings=new URLSearchParams(location.search).get('page')==='ads';
+let db=null,user=null,ads=[],cat='همه',editId=null,keptImages=[],newFiles=[],busy=false;
+function notify(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.bazaarinoToast);window.bazaarinoToast=setTimeout(()=>el.classList.remove('show'),3800)}
+function authModal(show){$('authModal').classList.toggle('show',show)}
+function setAccount(){$('accountBtn').textContent=user?'خروج از حساب':'ورود / ثبت‌نام'}
+function goListings(){location.href='index.html?page=ads'}
+function goHome(){location.href='index.html'}
+function normalizeImages(a){if(Array.isArray(a.image_urls)&&a.image_urls.length)return a.image_urls.filter(Boolean);return a.image_url?[a.image_url]:[]}
+function showPage(){if(isListings){$('homeHero').classList.add('hidden');$('listHero').classList.remove('hidden');$('formPanel').classList.add('hidden');$('listingPage').classList.remove('hidden')}else{$('homeHero').classList.remove('hidden');$('listHero').classList.add('hidden');$('formPanel').classList.remove('hidden');$('listingPage').classList.add('hidden')}}
+function resetForm(){ $('adForm').reset();editId=null;keptImages=[];newFiles=[];renderPreview();$('formHeading').textContent='＋ ثبت آگهی جدید';$('submitAd').textContent='انتشار آگهی';$('cancelEdit').classList.add('hidden') }
+function renderPreview(){const box=$('imagePreview');const entries=[...keptImages.map((url,i)=>({url,old:true,index:i})),...newFiles.map((file,i)=>({url:URL.createObjectURL(file),old:false,index:i}))];box.innerHTML=entries.map((x,i)=>`<div class="preview-item"><img src="${esc(x.url)}" alt="تصویر ${i+1}"><small>${i+1}</small><button type="button" data-remove-image="${x.old?'old':'new'}:${x.index}" aria-label="حذف تصویر">×</button></div>`).join('');box.querySelectorAll('img').forEach(img=>{if(img.src.startsWith('blob:'))img.addEventListener('load',()=>URL.revokeObjectURL(img.src),{once:true})})}
+function render(){const q=$('search').value.trim().toLocaleLowerCase('fa');const rows=ads.filter(a=>(cat==='همه'||a.category===cat)&&[a.title,a.city,a.description,a.category].join(' ').toLocaleLowerCase('fa').includes(q));$('adCount').textContent=rows.length.toLocaleString('fa-IR')+' آگهی';$('listings').innerHTML=rows.length?rows.map(a=>{const mine=!!user&&a.user_id===user.id,phone=String(a.phone||'').replace(/[^\d+]/g,''),imgs=normalizeImages(a);const photo=imgs.length?imgs.map(u=>`<img src="${esc(u)}" alt="${esc(a.title)}" loading="lazy">`).join(''):'<div class="no-photo">🛍️</div>';return `<article class="card"><div class="photo">${photo}</div><div class="body"><h3>${esc(a.title)}</h3><div class="price">${money(a.price)}</div><div class="meta">📍 ${esc(a.city)}　▣ ${esc(a.category)}${imgs.length?'　📷 '+imgs.length+' عکس':''}</div><p class="desc">${esc(a.description||'توضیحی ثبت نشده است.')}</p><div class="cardactions"><a class="call" href="tel:${encodeURIComponent(phone)}">تماس با فروشنده</a>${mine?`<button class="edit" data-edit="${esc(a.id)}">ویرایش</button><button class="del" data-del="${esc(a.id)}">حذف</button>`:''}</div></div></article>`}).join(''):'<div class="empty">🔎<br><b>آگهی‌ای پیدا نشد</b><br>در این دسته هنوز آگهی‌ای ثبت نشده است.</div>'}
+async function loadAds(){const {data,error}=await db.from('ads').select('id,title,description,price,category,city,phone,image_url,image_urls,created_at,user_id').order('created_at',{ascending:false}).limit(300);if(error){console.error(error);$('adCount').textContent='خطا در دریافت';$('listings').innerHTML=`<div class="empty">خطا در دریافت آگهی‌ها: ${esc(error.message)}</div>`;return}ads=data||[];render()}
+async function uploadFiles(files){const urls=[];for(const file of files){if(file.size>5*1024*1024)throw Error('حجم هر عکس باید کمتر از ۵ مگابایت باشد.');if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('فرمت عکس باید JPG، PNG یا WEBP باشد.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=`${user.id}/${crypto.randomUUID()}.${ext}`;const {error}=await db.storage.from('ad-images').upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});if(error)throw error;urls.push(db.storage.from('ad-images').getPublicUrl(path).data.publicUrl)}return urls}
+async function removePhotos(urls){if(!user)return;const marker='/storage/v1/object/public/ad-images/';const paths=(urls||[]).map(url=>{const i=String(url).indexOf(marker);if(i<0)return null;const p=decodeURIComponent(String(url).slice(i+marker.length));return p.startsWith(user.id+'/')?p:null}).filter(Boolean);if(paths.length){const {error}=await db.storage.from('ad-images').remove(paths);if(error)console.warn('Photo cleanup:',error)}}
+function editAd(a){if(!user||a.user_id!==user.id){notify('فقط صاحب آگهی اجازه ویرایش دارد.');return}editId=a.id;keptImages=normalizeImages(a).slice(0,10);newFiles=[];['title','category','price','city','phone','description'].forEach(k=>$(k).value=a[k]??'');$('photo').value='';renderPreview();$('formHeading').textContent='ویرایش آگهی';$('submitAd').textContent='ذخیره تغییرات';$('cancelEdit').classList.remove('hidden');goHome();setTimeout(()=>$('formPanel').scrollIntoView({behavior:'smooth'}),100)}
+async function auth(mode){const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<6){notify('ایمیل و رمز عبور حداقل ۶ کاراکتری را وارد کن.');return}const btn=$(mode==='login'?'loginBtn':'signupBtn'),label=btn.textContent;btn.disabled=true;btn.textContent='لطفاً صبر کن…';try{if(mode==='login'){const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;authModal(false);notify('با موفقیت وارد حساب شدی.')}else{const {data,error}=await db.auth.signUp({email,password});if(error)throw error;if(data.session){authModal(false);notify('ثبت‌نام و ورود انجام شد.')}else notify('ثبت‌نام انجام شد؛ ایمیلت را برای تأیید حساب بررسی کن.')}}catch(e){notify(e.message||'عملیات انجام نشد.')}finally{btn.disabled=false;btn.textContent=label}}
+async function init(){showPage();if(!window.supabase){if(isListings)$('listings').innerHTML='<div class="empty">کتابخانه اتصال بارگذاری نشد؛ صفحه را تازه‌سازی کن.</div>';return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const {data,error}=await db.auth.getSession();if(error)console.warn(error);user=data.session?.user||null;setAccount();if(isListings)await loadAds();db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;setAccount();if(isListings)render()})}
+$('year').textContent=new Date().getFullYear();
+$('photo').addEventListener('change',e=>{const incoming=Array.from(e.target.files||[]);if(keptImages.length+newFiles.length+incoming.length>10){notify('حداکثر ۱۰ تصویر برای هر آگهی مجاز است.');e.target.value='';return}newFiles.push(...incoming);e.target.value='';renderPreview()});
+$('imagePreview').addEventListener('click',e=>{const b=e.target.closest('[data-remove-image]');if(!b)return;const [kind,index]=b.dataset.removeImage.split(':');if(kind==='old')keptImages.splice(Number(index),1);else newFiles.splice(Number(index),1);renderPreview()});
+$('adForm').addEventListener('submit',async e=>{e.preventDefault();if(!user){authModal(true);notify('برای ثبت آگهی ابتدا وارد حساب شو.');return}if(busy)return;busy=true;const btn=$('submitAd');btn.disabled=true;btn.textContent='در حال ذخیره…';let uploaded=[];try{const payload={title:$('title').value.trim(),category:$('category').value,price:Number($('price').value),city:$('city').value.trim(),phone:$('phone').value.trim(),description:$('description').value.trim()};if(!payload.title||!payload.category||!payload.city||!payload.phone||!Number.isFinite(payload.price)||payload.price<0)throw Error('لطفاً فیلدهای ضروری را درست تکمیل کن.');uploaded=await uploadFiles(newFiles);const allImages=[...keptImages,...uploaded];if(allImages.length>10)throw Error('حداکثر ۱۰ تصویر مجاز است.');payload.image_urls=allImages;payload.image_url=allImages[0]||null;if(editId!==null){const old=ads.find(x=>String(x.id)===String(editId));const oldImages=old?normalizeImages(old):[];const {data,error}=await db.from('ads').update(payload).eq('id',editId).eq('user_id',user.id).select('id');if(error)throw error;if(!data?.length)throw Error('آگهی ویرایش نشد؛ فقط صاحب آگهی اجازه ویرایش دارد.');const removed=oldImages.filter(u=>!allImages.includes(u));if(removed.length)await removePhotos(removed);notify('تغییرات آگهی ذخیره شد.')}else{const {error}=await db.from('ads').insert({...payload,user_id:user.id});if(error)throw error;notify('آگهی با موفقیت منتشر شد.')}resetForm();goListings()}catch(err){console.error(err);if(uploaded.length)await removePhotos(uploaded);notify(err.message||'ذخیره آگهی انجام نشد.')}finally{busy=false;btn.disabled=false;if(editId!==null)btn.textContent='ذخیره تغییرات';else btn.textContent='انتشار آگهی'}});
+$('listings').addEventListener('click',async e=>{const eb=e.target.closest('[data-edit]'),dbtn=e.target.closest('[data-del]');if(eb){const a=ads.
