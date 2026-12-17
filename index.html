@@ -80,7 +80,37 @@ function renderPublished(){const q=$('publishedSearch').value.trim().toLocaleLow
 function renderMine(){const rows=myAds.filter(a=>myTab==='all'||(myTab==='active'?active(a):!active(a)));$('myListings').innerHTML=rows.length?rows.map(a=>cardHTML(a,true)).join(''):'<div class="empty">آگهی‌ای در این بخش وجود ندارد.</div>'}
 async function loadPublic(){ $('adCount').textContent='در حال دریافت…';const {data,error}=await db.from('ads').select('id,title,description,price,category,city,phone,image_url,image_urls,created_at,user_id,status,expires_at,approved_at').eq('status','approved').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}).limit(500);if(error){console.error(error);$('adCount').textContent='خطا در دریافت';$('listings').innerHTML=`<div class="empty">دریافت آگهی‌ها ناموفق بود: ${esc(error.message)}</div>`;return}ads=data||[];renderPublic();renderPublished()}
 async function loadMine(){if(!user){showAuth();return}$('myListings').innerHTML='<div class="empty">در حال دریافت…</div>';const {data,error}=await db.from('ads').select('id,title,description,price,category,city,phone,image_url,image_urls,created_at,user_id,status,expires_at,approved_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(500);if(error){$('myListings').innerHTML=`<div class="empty">خطا: ${esc(error.message)}</div>`;return}myAds=data||[];renderMine()}
-async function compressImage(file){if(!file.type.startsWith('image/'))throw new Error('فایل انتخاب‌شده تصویر معتبر نیست.');if(file.size>10*1024*1024)throw new Error(`حجم «${file.name}» بیشتر از ۱۰ مگابایت است.`);if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('فرمت عکس باید JPG، PNG یا WEBP باشد.');if(!('createImageBitmap'in window))return file;const bitmap=await createImageBitmap(file),scale=Math.min(1,1920/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();const blob=await new Promise(r=>canvas.toBlob(r,'image/webp',.78));if(!blob)return file;return new File([blob],file.name.replace(/\.[^.]+$/,'')+'.webp',{type:'image/webp',lastModified:Date.now()})}
+async function compressImage(file) {
+  if (!file.type.startsWith('image/'))
+    throw new Error('فایل تصویر معتبر نیست.');
+  if (file.size > 10 * 1024 * 1024)
+    throw new Error('حجم عکس بیشتر از ۱۰ مگابایت است.');
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type))
+    throw new Error('فرمت عکس باید JPG، PNG یا WEBP باشد.');
+  try {
+    if (!('createImageBitmap' in window)) return file;
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+    const blob = await new Promise(resolve =>
+      canvas.toBlob(resolve, 'image/webp', 0.78)
+    );
+    if (!blob) return file;
+    return new File(
+      [blob],
+      file.name.replace(/\.[^.]+$/, '') + '.webp',
+      { type: 'image/webp', lastModified: Date.now() }
+    );
+  } catch (error) {
+    console.warn('Image compression skipped:', error);
+    return file;
+  }
+}
 async function uploadPhotos(files){const urls=[],bucket=db.storage.from('ad-images');for(let i=0;i<files.length;i++){const f=await compressImage(files[i]),ext=f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg',path=`${user.id}/${crypto.randomUUID()}.${ext}`;$('uploadStatus').textContent=`در حال ارسال تصویر ${i+1} از ${files.length}…`;let result=await bucket.upload(path,f,{cacheControl:'3600',upsert:false,contentType:f.type});if(result.error){console.error('Storage upload error:',result.error);throw new Error('ارسال عکس ناموفق بود: '+result.error.message+'؛ دسترسی آپلود مخزن ad-images را بررسی کن.')}const publicUrl=bucket.getPublicUrl(path)?.data?.publicUrl;if(!publicUrl)throw new Error('لینک عمومی تصویر ساخته نشد.');urls.push(publicUrl)}$('uploadStatus').textContent='ارسال تصاویر کامل شد.';return urls}
 async function removePhotos(urls){if(!user||!urls?.length)return;const marker='/storage/v1/object/public/ad-images/';const paths=urls.map(u=>{const i=String(u).indexOf(marker);if(i<0)return null;const p=decodeURIComponent(String(u).slice(i+marker.length));return p.startsWith(user.id+'/')?p:null}).filter(Boolean);if(paths.length){const {error}=await db.storage.from('ad-images').remove(paths);if(error)console.warn(error)}}
 function editAd(a){if(!user||a.user_id!==user.id){toast('فقط صاحب آگهی اجازه ویرایش دارد.');return}editingId=a.id;keptImages=imagesOf(a).slice(0,10);newFiles=[];['title','category','price','city','phone','description'].forEach(k=>$(k).value=a[k]??'');$('photos').value='';renderPreview();$('formHeading').textContent='ویرایش آگهی';$('submitAd').textContent='ذخیره تغییرات';$('cancelEdit').classList.remove('hidden');switchView('home');$('formPanel').scrollIntoView({behavior:'smooth'})}
