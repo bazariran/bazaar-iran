@@ -169,5 +169,4 @@ function initSupabase(){if(!window.supabase?.createClient){toast('کتابخان
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('imageViewer').classList.contains('open'))closeViewer()});
 (async()=>{init();initBackNavigation();if(initSupabase()){await refresh();await loadAds();await loadStores()}else{$('homeAds').innerHTML='<div class="empty">اتصال به سرویس برقرار نشد.</div>'}})();
 </script>
-</body>
-</html>
+</body></html>
