@@ -209,7 +209,42 @@ async function aiAsk(){let q=$('aiQuestion').value.trim();if(!q)return;if(!curre
 async function loadStores(){let el=$('storesGrid');if(!db){el.innerHTML='<div class="empty">اتصال برقرار نیست.</div>';return}let {data,error}=await db.from('bazaarino_stores').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(100);if(error){el.innerHTML='<div class="empty">خطا در دریافت فروشگاه‌ها: '+esc(error.message)+'</div>';return}storeRows=data||[];el.innerHTML=storeRows.map(storeCard).join('')||'<div class="empty">هنوز فروشگاه تأییدشده‌ای وجود ندارد.</div>';$('homeStores').innerHTML=storeRows.slice(0,4).map(storeCard).join('')}
 function storeCard(s){return `<article class="store-card" onclick="showStore('${s.id}')"><div class="row"><img class="store-logo" src="${esc(s.logo_url||'')}" onerror="this.style.display='none'"><div><b>${esc(s.store_name)}</b><div class="meta">فروشگاه تأییدشده</div></div></div><p class="muted">${esc(s.description||'')}</p></article>`}
 async function showStore(id){currentStoreId=id;let {data:s,error}=await db.from('bazaarino_stores').select('*').eq('id',id).eq('status','approved').single();if(error){toast(error.message);return}let r=await db.from('bazaarino_products').select('*').eq('store_id',id).eq('status','approved').order('created_at',{ascending:false});if(r.error){toast(r.error.message);return}let prods=r.data||[];$('storeDetail').innerHTML=`<div class="head"><h2>${esc(s.store_name)}</h2><button class="btn gray" onclick="go('stores')">بازگشت</button></div><div class="card"><p>${esc(s.description||'')}</p><div class="meta">شناسه فروشگاه: ${esc(s.slug||s.id)}</div></div><div class="store-grid">${prods.map(p=>`<div class="store-card"><img class="product-img" src="${esc(p.image_urls?.[0]||'')}" onerror="this.style.display='none'"><b>${esc(p.title)}</b><div class="price">${Number(p.price)===0?'توافقی':money(p.price)}</div><p class="muted">${esc(p.description||'')}</p></div>`).join('')||'<div class="empty">محصول تأییدشده‌ای در این فروشگاه وجود ندارد.</div>'}</div>`;go('store-detail')}
-async function loadMyStore(){if(!currentUser||!db)return;let {data,error}=await db.from('bazaarino_stores').select('*').eq('owner_id',currentUser.id).maybeSingle();if(error){$('myStore').innerHTML=esc(error.message);return}myStoreData=data;$('myStore').innerHTML=data?`<div class="item"><b>${esc(data.store_name)}</b><div class="meta">وضعیت: ${esc(data.status)}</div><button class="btn light" onclick="editStore()">ویرایش اطلاعات</button></div>`:'<div class="empty">هنوز فروشگاهی نساخته‌ای.</div>'}
+
+async function loadMyStore(){
+  const el=$('myStore');
+  if(!el)return;
+  if(!db||!currentUser){
+    el.innerHTML='<div class="empty">ابتدا وارد حساب کاربری شو.</div>';
+    toast('برای مشاهده فروشگاه ابتدا وارد حساب شو.');
+    return;
+  }
+  el.innerHTML='<div class="empty">در حال دریافت اطلاعات فروشگاه...</div>';
+  try{
+    const {data,error}=await db.from('bazaarino_stores')
+      .select('*')
+      .eq('owner_id',currentUser.id)
+      .maybeSingle();
+    if(error)throw error;
+    myStoreData=data;
+    el.innerHTML=data
+      ? `<div class="item">
+          <b>${esc(data.store_name||'فروشگاه من')}</b>
+          <div class="meta">وضعیت: ${esc(data.status||'نامشخص')}</div>
+          <div class="row" style="flex-wrap:wrap;margin-top:8px">
+            <button class="btn light" onclick="editStore()">ویرایش فروشگاه</button>
+            <button class="btn" onclick="go('store-edit')">مدیریت اطلاعات</button>
+          </div>
+        </div>`
+      : `<div class="empty">
+          هنوز فروشگاهی نساخته‌ای.
+          <button class="btn" onclick="go('store-edit')">ساخت فروشگاه جدید</button>
+        </div>`;  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){
+    el.innerHTML='<div class="empty">خطا در دریافت فروشگاه: '+esc(e.message)+'</div>';
+    toast('دریافت اطلاعات فروشگاه ناموفق بود.');
+    console.error('loadMyStore:',e);
+  }
+}
 function editStore(){if(!myStoreData)return go('store-edit');$('storeId').value=myStoreData.id;$('storeName').value=myStoreData.store_name||'';$('storeSlug').value=myStoreData.slug||'';$('storeDescription').value=myStoreData.description||'';go('store-edit')}
 async function saveStore(e){e.preventDefault();if(!currentUser){toast('ابتدا وارد حساب شو.');go('account');return}let uploaded=[];try{let id=$('storeId').value,logo=$('storeLogo').files[0],logo_url=myStoreData?.logo_url||null;if(logo){uploaded=await uploadFiles([logo],'stores');logo_url=uploaded[0]}let payload={store_name:$('storeName').value.trim(),slug:$('storeSlug').value.trim()||null,description:$('storeDescription').value.trim(),logo_url};let q=id?db.from('bazaarino_stores').update(payload).eq('id',id).eq('owner_id',currentUser.id):db.from('bazaarino_stores').insert({...payload,owner_id:currentUser.id,status:'pending'});let {error}=await q;if(error)throw error;toast('اطلاعات فروشگاه ذخیره شد. وضعیت فعلی فروشگاه طبق سیاست تأیید مدیر حفظ می‌شود.');$('storeLogo').value='';await loadMyStore();go('account')}catch(err){if(uploaded.length)await cleanupUploadedImages(uploaded);toast('ثبت فروشگاه ناموفق بود: '+(err?.message||'خطای نامشخص'))}}
 async function saveProduct(e){e.preventDefault();if(!currentUser){toast('ابتدا وارد حساب شو.');go('account');return}if(!myStoreData){toast('ابتدا فروشگاه خود را ایجاد کن.');go('store-edit');return}if(myStoreData.status!=='approved'){toast('ابتدا باید فروشگاهت توسط مدیر تأیید شود.');return}let urls=[];try{let files=[...$('productImages').files];urls=await uploadFiles(files,'products');let payload={store_id:myStoreData.id,owner_id:currentUser.id,title:$('productTitle').value.trim(),description:$('productDescription').value.trim(),price:Number($('productPrice').value||0),image_urls:urls,status:'pending'};let {error}=await db.from('bazaarino_products').insert(payload);if(error)throw error;toast('محصول ثبت شد و در انتظار تأیید مدیر است.');$('productTitle').value='';$('productPrice').value='';$('productDescription').value='';$('productImages').value='';go('account')}catch(err){if(urls.length)await cleanupUploadedImages(urls);toast('ثبت محصول ناموفق بود: '+(err?.message||'خطای نامشخص'))}}
